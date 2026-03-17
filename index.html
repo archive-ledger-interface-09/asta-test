@@ -1,0 +1,1006 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+
+const cx = (...v) => v.filter(Boolean).join(" ");
+
+function ShieldIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" />
+    </svg>
+  );
+}
+
+function LockIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 118 0v3" />
+    </svg>
+  );
+}
+
+function EyeIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </svg>
+  );
+}
+
+function RadioIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="4" y="7" width="16" height="12" rx="2" />
+      <path d="M8 7l8-3" />
+      <circle cx="9" cy="13" r="1.5" />
+      <path d="M13 13h4M13 16h3" />
+    </svg>
+  );
+}
+
+function ScanIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M4 7V5h2M18 5h2v2M20 17v2h-2M6 19H4v-2" />
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+function OrbitIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="2" />
+      <path d="M4 12c0-4 3.6-7 8-7s8 3 8 7-3.6 7-8 7-8-3-8-7z" />
+      <path d="M12 4c3.5 2 5.5 4.7 5.5 8S15.5 18 12 20M12 4c-3.5 2-5.5 4.7-5.5 8S8.5 18 12 20" />
+    </svg>
+  );
+}
+
+function BinaryIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M8 5v14M16 5v14" />
+      <circle cx="8" cy="8" r="2" />
+      <circle cx="8" cy="16" r="2" />
+      <circle cx="16" cy="8" r="2" />
+      <circle cx="16" cy="16" r="2" />
+    </svg>
+  );
+}
+
+function PinIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 21s6-5.5 6-11a6 6 0 10-12 0c0 5.5 6 11 6 11z" />
+      <circle cx="12" cy="10" r="2" />
+    </svg>
+  );
+}
+
+function ChevronRightIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+function TerminalIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M7 9l3 3-3 3M12 15h5" />
+    </svg>
+  );
+}
+
+function FingerprintIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M8 10a4 4 0 118 0v3" />
+      <path d="M6.5 11.5V10a5.5 5.5 0 1111 0v3.5" />
+      <path d="M10 16v1a2 2 0 104 0v-4" />
+      <path d="M7.5 14v2a4.5 4.5 0 109 0v-2" />
+    </svg>
+  );
+}
+
+function BellIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M15 18H9" />
+      <path d="M18 16H6l1.2-1.4A2 2 0 008 13.3V10a4 4 0 118 0v3.3a2 2 0 00.8 1.3L18 16z" />
+    </svg>
+  );
+}
+
+function SearchIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="11" cy="11" r="6" />
+      <path d="M20 20l-4.2-4.2" />
+    </svg>
+  );
+}
+
+function FileWarningIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+      <path d="M14 3v5h5" />
+      <path d="M12 11v3" />
+      <circle cx="12" cy="17" r="0.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LayersIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 4l8 4-8 4-8-4 8-4z" />
+      <path d="M4 12l8 4 8-4" />
+      <path d="M4 16l8 4 8-4" />
+    </svg>
+  );
+}
+
+function GaugeIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M4 14a8 8 0 1116 0" />
+      <path d="M12 12l4-3" />
+      <path d="M8 18h8" />
+    </svg>
+  );
+}
+
+function CalendarClockIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M8 3v4M16 3v4M3 9h18" />
+      <circle cx="16" cy="15" r="3" />
+      <path d="M16 13.5v1.7l1 1" />
+    </svg>
+  );
+}
+
+function SatelliteIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M6 13l5-5 3 3-5 5-3-3z" />
+      <path d="M4 15l-1 6 6-1" />
+      <path d="M14 5l2-2 5 5-2 2" />
+      <path d="M15 9l4 4" />
+    </svg>
+  );
+}
+
+function UserIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="8" r="3" />
+      <path d="M5 19a7 7 0 0114 0" />
+    </svg>
+  );
+}
+
+function PowerIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 3v8" />
+      <path d="M7 6.5a7 7 0 1010 0" />
+    </svg>
+  );
+}
+
+function ShieldAlertIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" />
+      <path d="M12 8v4" />
+      <circle cx="12" cy="15" r="0.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function SpinnerIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={cx("animate-spin", className)} aria-hidden="true">
+      <path d="M21 12a9 9 0 11-3-6.7" />
+    </svg>
+  );
+}
+
+const seedLogs = [
+  "AUTHORITY HANDSHAKE ACCEPTED // ASTA-PRIME",
+  "SATLINK UPLINK STABLE // LATENCY 18MS",
+  "SUBGRID 03 THREAT MODEL UPDATED",
+  "FIELD NODE ORION-7 REQUESTED TELEMETRY",
+  "BLACK VAULT CHECKSUM VERIFIED",
+  "DRONE SWARM PATHING RECALCULATED",
+  "CONTAINMENT DOOR C-12 CYCLE COMPLETE",
+  "TACTICAL GHOST PROCESS DETECTED // WATCHLISTED",
+  "MISSION PACKAGE DELTA-KILO QUEUED",
+  "RECON LAYER THERMAL OVERLAY ENABLED",
+  "SUBJECT TRACE LOST // REBUILDING VECTOR",
+  "OPS CHAIR AUTH TOKEN REFRESHED",
+  "PREDICTIVE CASUALTY MODEL UPDATED",
+  "UNMARKED SIGNAL CLUSTER FOUND IN DENVER GRID",
+  "HIDDEN ROUTE TABLE EXPOSED // INTERNAL ONLY",
+  "DECOY LOGIN ATTEMPT FLAGGED",
+  "SECURE FEED 04 INTEGRITY 97.2%",
+  "STRIKE WINDOW NARROWING // T-08:24",
+];
+
+const initialAgents = [
+  { callsign: "TOMCAT", role: "Field Lead", state: "ACTIVE", ping: 18, sync: 98, stress: 41, zone: "GRID C-12" },
+  { callsign: "MINK", role: "Signals / Breach", state: "OVERRIDE", ping: 7, sync: 100, stress: 62, zone: "BLACK VAULT" },
+  { callsign: "BD", role: "Combat Medic", state: "STAGED", ping: 23, sync: 94, stress: 33, zone: "MED NODE 02" },
+  { callsign: "JOHNNY", role: "Recovery Asset", state: "COMPROMISED", ping: 0, sync: 12, stress: 88, zone: "UNKNOWN" },
+];
+
+const missions = [
+  {
+    id: "ASTA-011",
+    name: "Signal Burial",
+    status: "LIVE",
+    priority: "SEVERE",
+    location: "Pineridge Corridor",
+    objective: "Recover compromised relay keys before hostile syndication.",
+    timer: "08:24",
+  },
+  {
+    id: "ASTA-022",
+    name: "Glass Chapel",
+    status: "QUEUED",
+    priority: "HIGH",
+    location: "Mesa Annex",
+    objective: "Silent entry, archive seizure, memory lattice imaging.",
+    timer: "19:42",
+  },
+  {
+    id: "ASTA-037",
+    name: "Dead Static",
+    status: "TRACKING",
+    priority: "CRITICAL",
+    location: "Front Range Darknet Mesh",
+    objective: "Trace phantom signal nesting inside government mirror nodes.",
+    timer: "LIVE",
+  },
+];
+
+const credentialHints = [
+  "SECURITY STRING // 16 CHAR MINIMUM",
+  "AIR-GAPPED PERSONNEL ONLY",
+  "FALSE ATTEMPTS ARE OBSERVED",
+  "UNAUTHORIZED ACCESS IS ARCHIVED",
+];
+
+function randomBetween(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function isValidCredential(user, pass) {
+  return user.trim().toLowerCase() === "director.prime" && pass.trim().toUpperCase() === "MINKPROTOCOL";
+}
+
+function getStatusClass(value) {
+  const map = {
+    LIVE: "border-red-500/20 bg-red-500/10 text-red-100",
+    SEVERE: "border-red-500/20 bg-red-500/10 text-red-100",
+    HIGH: "border-amber-500/20 bg-amber-500/10 text-amber-100",
+    CRITICAL: "border-red-500/20 bg-red-500/10 text-red-100",
+    QUEUED: "border-cyan-500/20 bg-cyan-500/10 text-cyan-100",
+    TRACKING: "border-amber-500/20 bg-amber-500/10 text-amber-100",
+    ACTIVE: "border-emerald-500/20 bg-emerald-500/10 text-emerald-100",
+    OVERRIDE: "border-cyan-500/20 bg-cyan-500/10 text-cyan-100",
+    STAGED: "border-slate-500/20 bg-slate-500/10 text-slate-200",
+    COMPROMISED: "border-red-500/20 bg-red-500/10 text-red-100",
+  };
+  return map[value] || "border-white/10 bg-white/5 text-slate-100";
+}
+
+function normalizeBinaryLine(length, offset) {
+  return Array.from({ length }, (_, i) => ((i + offset) % 2 === 0 ? "1" : "0")).join("");
+}
+
+function buildTickerItems(messages) {
+  return [...messages, ...messages];
+}
+
+function runSelfTests() {
+  const tests = [
+    ["accepts correct credentials", isValidCredential("director.prime", "MINKPROTOCOL") === true],
+    ["accepts normalized credentials", isValidCredential(" Director.Prime ", " minkprotocol ") === true],
+    ["rejects wrong passphrase", isValidCredential("director.prime", "WRONG") === false],
+    ["rejects wrong operator", isValidCredential("wrong", "MINKPROTOCOL") === false],
+    ["clamp upper", clamp(120, 0, 100) === 100],
+    ["clamp lower", clamp(-4, 0, 100) === 0],
+    ["clamp middle", clamp(55, 0, 100) === 55],
+    ["status class live", getStatusClass("LIVE").includes("red")],
+    ["status class fallback", getStatusClass("UNKNOWN").includes("white")],
+    ["binary helper length", normalizeBinaryLine(10, 0).length === 10],
+    ["ticker duplicates feed", buildTickerItems(["A", "B"]).length === 4],
+  ];
+
+  if (typeof console !== "undefined") {
+    tests.forEach(([name, pass]) => {
+      console.assert(pass, `ASTA self-test failed: ${name}`);
+    });
+  }
+
+  return tests.every(([, pass]) => pass);
+}
+
+function useNow() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return now;
+}
+
+function useBlink(ms = 900) {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const t = setInterval(() => setOn((v) => !v), ms);
+    return () => clearInterval(t);
+  }, [ms]);
+  return on;
+}
+
+function HeaderBar({ now, authenticated, onLock }) {
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-cyan-500/20 bg-black/55 backdrop-blur-md">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.16),transparent_28%),radial-gradient(circle_at_left,rgba(59,130,246,0.12),transparent_22%)]" />
+      <div className="relative flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-4">
+          <div className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 shadow-[0_0_30px_rgba(34,211,238,0.15)]">
+            <ShieldIcon className="h-7 w-7 text-cyan-300" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.35em] text-cyan-300/70">
+              <span>ASTA</span>
+              <span className="h-1 w-1 rounded-full bg-cyan-300/60" />
+              <span>Mission Control</span>
+              <span className="h-1 w-1 rounded-full bg-cyan-300/60" />
+              <span>Prime Interface</span>
+            </div>
+            <h1 className="mt-1 text-2xl font-semibold tracking-[0.25em] text-slate-100 lg:text-3xl">STRATEGIC COMMAND GRID</h1>
+            <p className="mt-1 text-sm text-slate-400">Active operational theater visualization, authenticated feeds, satellite-linked response control.</p>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          <TopStat icon={CalendarClockIcon} label="Local" value={now.toLocaleTimeString()} />
+          <TopStat icon={SatelliteIcon} label="Uplink" value="SECURE / 4 NODES" />
+          <button onClick={onLock} className="group rounded-2xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-left transition hover:border-red-400/40 hover:bg-red-500/10">
+            <div className="flex items-center gap-3">
+              <div className="grid h-9 w-9 place-items-center rounded-xl border border-red-500/20 bg-red-500/10">
+                {authenticated ? <LockIcon className="h-4 w-4 text-red-300" /> : <PowerIcon className="h-4 w-4 text-red-300" />}
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.25em] text-red-200/65">Control</div>
+                <div className="text-sm font-medium text-red-100">{authenticated ? "Lock Interface" : "Wake Interface"}</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TopStat({ icon: Icon, label, value }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+      <div className="flex items-center gap-3">
+        <div className="grid h-9 w-9 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10">
+          <Icon className="h-4 w-4 text-cyan-300" />
+        </div>
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.25em] text-slate-500">{label}</div>
+          <div className="text-sm font-medium text-slate-100">{value}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LoginOverlay({ onAuthenticate, failedCount, busy }) {
+  const [user, setUser] = useState("director.prime");
+  const [pass, setPass] = useState("");
+  const [scan, setScan] = useState(false);
+  const blink = useBlink(650);
+
+  useEffect(() => {
+    const t = setInterval(() => setScan((v) => !v), 2500);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <div className="absolute inset-0 z-40 grid place-items-center overflow-hidden bg-[#02060a]/90 backdrop-blur-md">
+      <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(120,180,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(120,180,255,0.08)_1px,transparent_1px)] [background-size:44px_44px]" />
+      <div className="relative w-[min(92vw,760px)] overflow-hidden rounded-[28px] border border-cyan-400/20 bg-[#040a10]/95 shadow-[0_0_60px_rgba(15,118,110,0.12)]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.16),transparent_35%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_30%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent" />
+        {scan && <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cyan-300/10 to-transparent blur-xl" />}
+
+        <div className="relative grid lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="border-b border-cyan-500/10 p-6 lg:border-b-0 lg:border-r">
+            <div className="mb-6 flex items-center gap-3">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-500/20 bg-cyan-400/10">
+                <FingerprintIcon className="h-6 w-6 text-cyan-300" />
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.35em] text-cyan-300/70">Restricted Access</div>
+                <div className="text-xl font-semibold tracking-[0.24em] text-slate-100">AUTH GATE // ASTA</div>
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              <Field icon={UserIcon} label="Operator" value={user} onChange={setUser} />
+              <Field icon={LockIcon} label="Passphrase" value={pass} onChange={setPass} password />
+              <button onClick={() => onAuthenticate(user, pass)} disabled={busy} className="group relative mt-2 overflow-hidden rounded-2xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-4 text-left transition hover:bg-cyan-400/15 disabled:opacity-70">
+                <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-cyan-300/10 to-transparent" />
+                <div className="relative flex items-center justify-between">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.28em] text-cyan-200/70">Command Entry</div>
+                    <div className="text-sm font-semibold tracking-[0.16em] text-cyan-50">{busy ? "VALIDATING CREDENTIALS" : "ENTER MISSION CONTROL"}</div>
+                  </div>
+                  {busy ? <SpinnerIcon className="h-5 w-5 text-cyan-200" /> : <ChevronRightIcon className="h-5 w-5 text-cyan-200 transition group-hover:translate-x-1" />}
+                </div>
+              </button>
+            </div>
+
+            <div className="mt-6 grid gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-slate-400">
+                <ShieldAlertIcon className="h-4 w-4 text-red-300" />
+                Counter-Intrusion Notes
+              </div>
+              {credentialHints.map((item) => (
+                <div key={item} className="text-xs text-slate-400">{item}</div>
+              ))}
+              <div className="pt-1 text-xs text-red-300/85">Failed access records: {failedCount.toString().padStart(2, "0")}</div>
+            </div>
+          </div>
+
+          <div className="relative p-6">
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.35em] text-cyan-300/65">System Integrity</div>
+                <div className="mt-1 text-lg font-semibold tracking-[0.2em] text-slate-100">PREAUTH SCAN</div>
+              </div>
+              <div className={cx("h-2 w-2 rounded-full", blink ? "bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.9)]" : "bg-emerald-300/30")} />
+            </div>
+
+            <div className="grid gap-4">
+              <ScanBlock label="Biometric Shadow Match" value="92.44%" />
+              <ScanBlock label="Terminal Spoof Resistance" value="STABLE" />
+              <ScanBlock label="Vault Route Integrity" value="12/12" />
+              <ScanBlock label="Observer Presence" value="WATCHED" accent="red" />
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-cyan-500/15 bg-black/40 p-4">
+              <div className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-slate-400">
+                <BinaryIcon className="h-4 w-4 text-cyan-300" />
+                Live checksum stream
+              </div>
+              <div className="space-y-2 font-mono text-[11px] text-cyan-100/80">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <div key={i} className="truncate">{normalizeBinaryLine(46, i)}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Field({ icon: Icon, label, value, onChange, password = false }) {
+  return (
+    <label className="block">
+      <div className="mb-2 text-[10px] uppercase tracking-[0.28em] text-slate-500">{label}</div>
+      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 transition focus-within:border-cyan-400/30 focus-within:bg-cyan-500/[0.03]">
+        <Icon className="h-4 w-4 text-cyan-300" />
+        <input type={password ? "password" : "text"} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-sm tracking-[0.12em] text-slate-100 outline-none placeholder:text-slate-600" placeholder="ENTER" />
+      </div>
+    </label>
+  );
+}
+
+function ScanBlock({ label, value, accent = "cyan" }) {
+  const accentCls = accent === "red" ? "text-red-300 border-red-500/20 bg-red-500/5" : "text-cyan-200 border-cyan-500/20 bg-cyan-500/5";
+  return (
+    <div className={cx("rounded-2xl border px-4 py-3", accentCls)}>
+      <div className="text-[10px] uppercase tracking-[0.24em] text-slate-500">{label}</div>
+      <div className="mt-1 text-sm font-semibold tracking-[0.18em]">{value}</div>
+    </div>
+  );
+}
+
+function Ticker({ messages }) {
+  const items = buildTickerItems(messages);
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-amber-400/20 bg-amber-500/5 px-4 py-3">
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black to-transparent" />
+      <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-amber-200/80">
+        <BellIcon className="h-4 w-4 text-amber-300" />
+        <div className="whitespace-nowrap">Priority Broadcast</div>
+        <div className="relative overflow-hidden w-full">
+          <div className="flex gap-10 whitespace-nowrap text-slate-300 animate-[marquee_18s_linear_infinite]" style={{ width: "max-content" }}>
+            {items.map((m, i) => (
+              <span key={`${m}-${i}`} className="inline-flex items-center gap-3">
+                <span className="text-amber-300">//</span>
+                <span>{m}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RadarPanel() {
+  const sweep = useMemo(
+    () => Array.from({ length: 7 }, (_, i) => ({ id: i, top: `${randomBetween(10, 85)}%`, left: `${randomBetween(8, 88)}%`, delay: `${randomBetween(0, 4)}s`, duration: `${randomBetween(1.8, 3.6)}s` })),
+    []
+  );
+
+  return (
+    <Panel title="Tactical Sweep" subtitle="Theater scan / active vectors" icon={OrbitIcon}>
+      <div className="relative aspect-square overflow-hidden rounded-[24px] border border-cyan-400/15 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.12),transparent_40%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent)]">
+        <div className="absolute inset-4 rounded-full border border-cyan-400/15" />
+        <div className="absolute inset-[16%] rounded-full border border-cyan-400/15" />
+        <div className="absolute inset-[31%] rounded-full border border-cyan-400/15" />
+        <div className="absolute inset-[46%] rounded-full border border-cyan-400/15" />
+        <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-cyan-400/15" />
+        <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-cyan-400/15" />
+
+        {sweep.map((p) => (
+          <div key={p.id} className="absolute h-2 w-2 rounded-full bg-cyan-300 animate-pulse" style={{ top: p.top, left: p.left, animationDelay: p.delay, animationDuration: p.duration }} />
+        ))}
+
+        <div className="absolute inset-[5%] origin-center animate-[spin_5s_linear_infinite]">
+          <div className="absolute left-1/2 top-1/2 h-[46%] w-[46%] -translate-y-full -translate-x-px origin-bottom rounded-t-full bg-gradient-to-r from-transparent via-cyan-300/18 to-transparent blur-[1px]" />
+        </div>
+
+        <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-2 text-[10px] uppercase tracking-[0.24em] text-slate-400">
+          <MetricChip label="Heat" value="66" />
+          <MetricChip label="Hostiles" value="05" />
+          <MetricChip label="Drone" value="11" />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function CameraFeed() {
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setFrame((v) => (v + 1) % 3), 1200);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <Panel title="Recon Feed" subtitle="Composite visual / thermal ghosting" icon={EyeIcon}>
+      <div className="relative h-[360px] overflow-hidden rounded-[24px] border border-cyan-500/15 bg-[#03070b]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(56,189,248,0.12),transparent_22%),radial-gradient(circle_at_80%_70%,rgba(239,68,68,0.08),transparent_18%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_40%)]" />
+        <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:100%_4px]" />
+        <div className="absolute inset-0 transition-opacity duration-200" style={{ opacity: 1 }}>
+          <div className={cx("absolute left-[16%] top-[18%] h-32 w-24 rounded-full border blur-[1px] transition-all duration-200", frame === 0 ? "border-cyan-300/30 bg-cyan-300/10" : "border-cyan-300/20 bg-cyan-300/5")} />
+          <div className={cx("absolute right-[18%] top-[28%] h-24 w-28 rounded-[40px] border blur-[1px] transition-all duration-200", frame === 1 ? "border-red-300/30 bg-red-300/10" : "border-red-300/20 bg-red-300/5")} />
+          <div className={cx("absolute bottom-[22%] left-[34%] h-20 w-56 rounded-[999px] border blur-[2px] transition-all duration-200", frame === 2 ? "border-cyan-300/25 bg-cyan-300/10" : "border-cyan-300/15 bg-cyan-300/5")} />
+        </div>
+
+        <div className="absolute inset-0">
+          {Array.from({ length: 8 }, (_, i) => (
+            <div key={i} className="absolute border border-cyan-400/10" style={{ left: `${10 + i * 10}%`, top: `${8 + (i % 3) * 22}%`, width: `${10 + (i % 4) * 3}%`, height: `${8 + (i % 5) * 4}%` }} />
+          ))}
+        </div>
+
+        <div className="absolute left-0 right-0 h-10 bg-gradient-to-b from-cyan-300/0 via-cyan-300/10 to-cyan-300/0 animate-[scan_3.2s_linear_infinite]" />
+
+        <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/10 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-red-200">
+          <div className="h-2 w-2 rounded-full bg-red-300 animate-pulse" /> LIVE
+        </div>
+
+        <div className="absolute right-4 top-4 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-cyan-100">FEED-04 // THERMAL-GHOST</div>
+
+        <div className="absolute bottom-4 left-4 right-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <MetricChip label="Exposure" value="0.42" />
+          <MetricChip label="Pattern" value="LOCK" />
+          <MetricChip label="Noise" value="19%" />
+          <MetricChip label="Target" value="2 SIGNS" />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function MissionStack() {
+  return (
+    <Panel title="Mission Stack" subtitle="Active, queued, tracked" icon={LayersIcon}>
+      <div className="grid gap-3">
+        {missions.map((m, i) => (
+          <div key={m.id} className="group rounded-[22px] border border-white/10 bg-white/[0.03] p-4 transition hover:border-cyan-400/20 hover:bg-cyan-500/[0.04]" style={{ animation: `fadeUp 320ms ease ${i * 80}ms both` }}>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-slate-500">
+                  <span>{m.id}</span>
+                  <span className="h-1 w-1 rounded-full bg-slate-600" />
+                  <span>{m.location}</span>
+                </div>
+                <div className="mt-1 text-lg font-semibold tracking-[0.15em] text-slate-100">{m.name}</div>
+                <p className="mt-2 max-w-xl text-sm text-slate-400">{m.objective}</p>
+              </div>
+              <div className="grid gap-2 text-right">
+                <StatusPill value={m.status} />
+                <div className="text-xs uppercase tracking-[0.24em] text-slate-500">Priority {m.priority}</div>
+                <div className="text-sm font-medium tracking-[0.16em] text-cyan-200">{m.timer}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function AgentMatrix() {
+  const [agents, setAgents] = useState(initialAgents);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setAgents((prev) =>
+        prev.map((a) => ({
+          ...a,
+          ping: Math.max(0, Math.round(a.ping + randomBetween(-3, 3))),
+          sync: clamp(Math.round(a.sync + randomBetween(-2, 2)), 5, 100),
+          stress: clamp(Math.round(a.stress + randomBetween(-4, 4)), 10, 99),
+        }))
+      );
+    }, 1600);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <Panel title="Operator Matrix" subtitle="Live field synchronization" icon={RadioIcon}>
+      <div className="overflow-hidden rounded-[22px] border border-white/10 bg-black/30">
+        <div className="grid grid-cols-[1.1fr_1fr_0.7fr_0.6fr_0.6fr_0.7fr] gap-3 border-b border-white/10 px-4 py-3 text-[10px] uppercase tracking-[0.28em] text-slate-500">
+          <div>Callsign</div>
+          <div>Role</div>
+          <div>State</div>
+          <div>Ping</div>
+          <div>Sync</div>
+          <div>Stress</div>
+        </div>
+        {agents.map((a) => (
+          <div key={a.callsign} className="grid grid-cols-[1.1fr_1fr_0.7fr_0.6fr_0.6fr_0.7fr] gap-3 border-b border-white/5 px-4 py-4 text-sm text-slate-300 last:border-b-0">
+            <div>
+              <div className="font-semibold tracking-[0.14em] text-slate-100">{a.callsign}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.22em] text-slate-500">{a.zone}</div>
+            </div>
+            <div className="text-slate-400">{a.role}</div>
+            <div><StatusPill value={a.state} compact /></div>
+            <div>{a.ping}ms</div>
+            <div>{a.sync}%</div>
+            <div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/5">
+                <div className="h-full rounded-full bg-cyan-300 transition-[width] duration-700" style={{ width: `${a.stress}%` }} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function SystemLog() {
+  const [logs, setLogs] = useState(seedLogs.slice(0, 10));
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      const next = seedLogs[Math.floor(Math.random() * seedLogs.length)];
+      const stamp = new Date().toLocaleTimeString();
+      setLogs((prev) => [`${stamp} // ${next}`, ...prev].slice(0, 12));
+    }, 1700);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    if (boxRef.current) boxRef.current.scrollTop = 0;
+  }, [logs]);
+
+  return (
+    <Panel title="System Event Log" subtitle="Rotating live event capture" icon={TerminalIcon}>
+      <div ref={boxRef} className="h-[360px] overflow-auto rounded-[22px] border border-cyan-500/15 bg-black/45 p-3 font-mono text-[12px] text-cyan-100/85">
+        <div className="space-y-2">
+          {logs.map((log, i) => (
+            <div key={`${log}-${i}`} className="rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2" style={{ animation: `fadeLeft 220ms ease ${i * 20}ms both` }}>
+              <span className="text-cyan-300">&gt;</span> {log}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function ThreatDial() {
+  const [threat, setThreat] = useState(72);
+
+  useEffect(() => {
+    const t = setInterval(() => setThreat((v) => clamp(Math.round(v + randomBetween(-5, 5)), 38, 96)), 1800);
+    return () => clearInterval(t);
+  }, []);
+
+  const rotation = -110 + (threat / 100) * 220;
+
+  return (
+    <Panel title="Threat Envelope" subtitle="Composite hostility model" icon={GaugeIcon}>
+      <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div className="relative mx-auto h-60 w-60">
+          <div className="absolute inset-0 rounded-full border border-white/10 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12),transparent_52%)]" />
+          <div className="absolute inset-5 rounded-full border border-cyan-400/20" />
+          <div className="absolute inset-10 rounded-full border border-cyan-400/10" />
+          <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-200 shadow-[0_0_16px_rgba(165,243,252,0.8)]" />
+          <div className="absolute left-1/2 top-1/2 h-[42%] w-1 origin-bottom -translate-x-1/2 -translate-y-full rounded-full bg-gradient-to-t from-cyan-100 to-red-300 shadow-[0_0_18px_rgba(125,211,252,0.4)] transition-transform duration-700" style={{ transform: `translateX(-50%) translateY(-100%) rotate(${rotation}deg)` }} />
+          <div className="absolute inset-0 grid place-items-center">
+            <div className="text-center">
+              <div className="text-[10px] uppercase tracking-[0.28em] text-slate-500">Composite Risk</div>
+              <div className="mt-1 text-5xl font-semibold tracking-[0.18em] text-slate-100">{threat}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.28em] text-red-300">elevated</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-3">
+          <ThreatItem label="Signal Volatility" value="89" />
+          <ThreatItem label="Field Instability" value="73" />
+          <ThreatItem label="Memory Breach Risk" value="81" />
+          <ThreatItem label="Hostile Convergence" value="66" />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function ThreatItem({ label, value }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-sm text-slate-400">{label}</div>
+        <div className="text-sm font-semibold tracking-[0.16em] text-slate-100">{value}</div>
+      </div>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/5">
+        <div className="h-full rounded-full bg-cyan-300 transition-[width] duration-700" style={{ width: `${value}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function VaultAccess() {
+  const [code, setCode] = useState("MINKPROTOCOL");
+  const [accepted, setAccepted] = useState(false);
+  return (
+    <Panel title="Shadow Gateway" subtitle="Manual vault route" icon={LockIcon}>
+      <div className="grid gap-4 rounded-[22px] border border-cyan-500/15 bg-black/35 p-4">
+        <div className="text-sm text-slate-400">Secondary privileged tunnel for black archive inspection. Accepted strings issue partial route reveal and key lane exposure.</div>
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <div className="mb-2 text-[10px] uppercase tracking-[0.25em] text-slate-500">Access String</div>
+          <div className="flex gap-3">
+            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} className="w-full bg-transparent text-sm tracking-[0.25em] text-cyan-100 outline-none" />
+            <button onClick={() => setAccepted(code.trim() === "MINKPROTOCOL")} className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 text-sm text-cyan-100">Route</button>
+          </div>
+        </div>
+        <div className={cx("rounded-2xl border px-4 py-4 text-sm transition-all duration-200", accepted ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-100" : "border-red-500/20 bg-red-500/5 text-red-100")}>
+          {accepted ? "ROUTE ACCEPTED // black.vault / subject lattice / internal override trails exposed." : "ROUTE DENIED // gateway remains segmented and observer logging remains enabled."}
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function TacticalMap() {
+  const nodes = useMemo(
+    () => Array.from({ length: 12 }, (_, i) => ({ id: i, top: `${randomBetween(8, 84)}%`, left: `${randomBetween(8, 88)}%`, size: randomBetween(8, 14) })),
+    []
+  );
+
+  return (
+    <Panel title="Command Theater" subtitle="Signal-linked positional lattice" icon={PinIcon}>
+      <div className="relative h-[360px] overflow-hidden rounded-[24px] border border-cyan-500/15 bg-[#03070b]">
+        <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:42px_42px]" />
+        <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {nodes.slice(1).map((n, idx) => (
+            <line key={idx} x1={parseFloat(nodes[0].left)} y1={parseFloat(nodes[0].top)} x2={parseFloat(n.left)} y2={parseFloat(n.top)} stroke="rgba(103, 232, 249, 0.25)" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+
+        {nodes.map((n, i) => (
+          <div key={n.id} className="absolute rounded-full border border-cyan-300/30 bg-cyan-300/15 animate-pulse" style={{ top: n.top, left: n.left, width: n.size, height: n.size, animationDuration: `${2 + i * 0.12}s` }} />
+        ))}
+
+        <div className="absolute left-[22%] top-[34%] rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-red-100">Hot Zone C-12</div>
+        <div className="absolute right-[14%] top-[18%] rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-cyan-100">Relay Spine</div>
+        <div className="absolute bottom-[18%] left-[36%] rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-emerald-100">Recovery Node</div>
+      </div>
+    </Panel>
+  );
+}
+
+function SearchAndAlerts() {
+  return (
+    <Panel title="Rapid Filters" subtitle="Multi-layer query and flag routing" icon={SearchIcon}>
+      <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+        <div className="rounded-[22px] border border-white/10 bg-black/35 p-4">
+          <div className="mb-3 flex items-center gap-3 rounded-2xl border border-cyan-500/15 bg-cyan-500/[0.04] px-4 py-3">
+            <SearchIcon className="h-4 w-4 text-cyan-300" />
+            <input defaultValue="SUBJECT TRACE / SIGNAL BLEED / PREDICTIVE PATH" className="w-full bg-transparent text-sm tracking-[0.16em] text-slate-100 outline-none" />
+          </div>
+          <div className="grid gap-2 text-xs uppercase tracking-[0.22em] text-slate-400 sm:grid-cols-2">
+            <FilterPill text="Thermal Ghosts" />
+            <FilterPill text="Compromised Assets" />
+            <FilterPill text="Biometric Drift" />
+            <FilterPill text="Hidden Tunnels" />
+          </div>
+        </div>
+
+        <div className="grid gap-2">
+          <AlertRow label="Unauthorized mirror login" time="00:11 ago" tone="red" />
+          <AlertRow label="Feed fracture at relay seven" time="live" tone="amber" />
+          <AlertRow label="Satellite lane reacquired" time="00:03 ago" tone="cyan" />
+          <AlertRow label="Dormant channel woke itself" time="00:26 ago" tone="red" />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function FilterPill({ text }) {
+  return <div className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-center">{text}</div>;
+}
+
+function AlertRow({ label, time, tone }) {
+  const toneCls = tone === "red" ? "border-red-500/20 bg-red-500/5 text-red-100" : tone === "amber" ? "border-amber-500/20 bg-amber-500/5 text-amber-100" : "border-cyan-500/20 bg-cyan-500/5 text-cyan-100";
+  return (
+    <div className={cx("flex items-center justify-between rounded-2xl border px-4 py-3 text-sm", toneCls)}>
+      <div className="flex items-center gap-3">
+        <FileWarningIcon className="h-4 w-4" />
+        <span>{label}</span>
+      </div>
+      <div className="text-xs uppercase tracking-[0.22em] opacity-70">{time}</div>
+    </div>
+  );
+}
+
+function MetricChip({ label, value }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-black/35 px-3 py-2">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-slate-500">{label}</div>
+      <div className="mt-1 text-sm font-medium tracking-[0.16em] text-slate-100">{value}</div>
+    </div>
+  );
+}
+
+function StatusPill({ value, compact = false }) {
+  return <div className={cx("inline-flex rounded-full border px-3 py-1 uppercase tracking-[0.22em]", compact ? "text-[10px]" : "text-[11px]", getStatusClass(value))}>{value}</div>;
+}
+
+function Panel({ title, subtitle, icon: Icon, children }) {
+  return (
+    <div className="relative overflow-hidden rounded-[28px] border border-cyan-500/15 bg-black/45 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.08),transparent_24%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_30%)]" />
+      <div className="relative">
+        <div className="mb-4 flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="grid h-11 w-11 place-items-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10">
+              <Icon className="h-5 w-5 text-cyan-300" />
+            </div>
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.3em] text-cyan-300/65">{subtitle}</div>
+              <div className="mt-1 text-lg font-semibold tracking-[0.15em] text-slate-100">{title}</div>
+            </div>
+          </div>
+          <ScanIcon className="mt-2 h-5 w-5 text-slate-600" />
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default function ASTAMissionControlCenter() {
+  const now = useNow();
+  const [authenticated, setAuthenticated] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failedCount, setFailedCount] = useState(0);
+  const [glitch, setGlitch] = useState(false);
+
+  useEffect(() => {
+    runSelfTests();
+  }, []);
+
+  const doAuth = (user, pass) => {
+    setBusy(true);
+    setTimeout(() => {
+      const ok = isValidCredential(user, pass);
+      if (ok) {
+        setAuthenticated(true);
+        setGlitch(true);
+        setTimeout(() => setGlitch(false), 700);
+      } else {
+        setFailedCount((v) => v + 1);
+      }
+      setBusy(false);
+    }, 1100);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#03060a] text-slate-100">
+      <style>{`
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes scan { from { top: 0%; } to { top: 100%; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeLeft { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+      `}</style>
+      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,rgba(8,47,73,0.55),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.12),transparent_24%),linear-gradient(180deg,#02050a_0%,#050b12_45%,#02050a_100%)]" />
+      <div className="fixed inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.8)_1px,transparent_1px)] [background-size:60px_60px]" />
+      <div className="fixed inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(transparent_95%,rgba(255,255,255,0.7)_100%)] [background-size:100%_4px]" />
+
+      <div className="relative mx-auto max-w-[1800px] p-4 md:p-6 transition-all duration-300" style={glitch ? { transform: "translateX(-2px)", opacity: 0.98 } : undefined}>
+        <HeaderBar now={now} authenticated={authenticated} onLock={() => setAuthenticated(false)} />
+
+        <div className="mt-4">
+          <Ticker
+            messages={[
+              "PRIORITY ALPHA // signal nest detected beneath relay spine",
+              "BLACK VAULT route remains watched by internal observer",
+              "Operator MINK issued a privileged override against compartment seven",
+              "Recovery model predicts hostile convergence within current strike window",
+            ]}
+          />
+        </div>
+
+        <div className="mt-4 grid gap-4 xl:grid-cols-[1.15fr_0.85fr_0.75fr]">
+          <div className="grid gap-4">
+            <CameraFeed />
+            <div className="grid gap-4 lg:grid-cols-2">
+              <MissionStack />
+              <ThreatDial />
+            </div>
+            <SearchAndAlerts />
+          </div>
+
+          <div className="grid gap-4">
+            <TacticalMap />
+            <AgentMatrix />
+          </div>
+
+          <div className="grid gap-4">
+            <RadarPanel />
+            <SystemLog />
+            <VaultAccess />
+          </div>
+        </div>
+      </div>
+
+      {!authenticated && <LoginOverlay onAuthenticate={doAuth} failedCount={failedCount} busy={busy} />}
+    </div>
+  );
+}
